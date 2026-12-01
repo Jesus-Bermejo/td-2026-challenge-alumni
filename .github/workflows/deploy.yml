@@ -37,9 +37,9 @@ jobs:
       - name: Deploy Kubernetes resources
         run: |
           kubectl apply \
-            -f k8s/app-config.yml
+            -f k8s/app-config.yml \
             -f k8s/frontend-deployment-pvc.yml \
-            -f k8s/frontend-service.yml
+            -f k8s/frontend-service.yml \
             -f k8s/frontend-pvs.yml
           kubectl rollout restart deployment/frontend-td-app
           kubectl rollout status deployment/frontend-td-app --timeout=180s
