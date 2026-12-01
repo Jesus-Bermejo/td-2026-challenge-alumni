@@ -37,7 +37,7 @@ jobs:
       - name: Deploy Kubernetes resources
         run: |
           kubectl apply \
-            -f app-config.yml
+            -f k8s/app-config.yml
             -f k8s/frontend-deployment-pvc.yml \
             -f k8s/frontend-service.yml
             -f k8s/frontend-pvs.yml
