@@ -26,11 +26,8 @@ spec:
                   name: app-td-config
                   key: PROFESOR
           volumeMounts:
-            - name: html
-              mountPath: /usr/share/nginx/html/index.html
-              subPath: index.html
             - name: frontend-storage
-              mountPath: /usr/share/nginx/html/
+              mountPath: /usr/share/nginx/html
       volumes:
         - name: html
           configMap:
