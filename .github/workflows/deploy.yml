@@ -28,19 +28,33 @@ jobs:
           cluster_name: '${{ vars.GKE_CLUSTER }}'
           location: '${{ vars.GKE_LOCATION }}'
 
-      - name: Deploy Kubernetes resources
+      - name: Upload index.html as ConfigMap
         run: |
           kubectl create configmap frontend-html \
             --from-file=index.html \
             --dry-run=client -o yaml | kubectl apply -f -
 
-          kubectl apply -f k8s/
-          kubectl rollout restart deployment/frontend-td-app
-          kubectl rollout status deployment/frontend-td-app
-
-      - name: Verify deployment
+      - name: Deploy Kubernetes resources
         run: |
-          kubectl get deployments
-          kubectl get pods
-          kubectl get services
-          kubectl get pvc
+          kubectl apply \
+            -f app-config.yml
+            -f k8s/frontend-deployment-pvc.yml \
+            -f k8s/frontend-service.yml
+            -f k8s/frontend-pvs.yml
+          kubectl rollout restart deployment/frontend-td-app
+          kubectl rollout status deployment/frontend-td-app --timeout=180s
+
+      - name: Get external IP and check index.html
+        run: |
+          for i in $(seq 1 30); do
+            IP=$(kubectl get svc frontend-td-app -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+            [ -n "$IP" ] && break
+            echo "Esperando IP externa..."; sleep 10
+          done
+          echo "URL: http://$IP"
+          curl -s "http://$IP" | head -20
+
+      - name: Show resources
+        run: |
+          kubectl get deployments,pods,services
+          kubectl describe deployment frontend-td-app | grep -A3 Mounts
