@@ -30,7 +30,12 @@ jobs:
 
       - name: Deploy Kubernetes resources
         run: |
+          kubectl create configmap frontend-html \
+            --from-file=index.html \
+            --dry-run=client -o yaml | kubectl apply -f -
+
           kubectl apply -f k8s/
+          kubectl rollout restart deployment/frontend-td-app
           kubectl rollout status deployment/frontend-td-app
 
       - name: Verify deployment
@@ -39,4 +44,3 @@ jobs:
           kubectl get pods
           kubectl get services
           kubectl get pvc
-          kubectl cp index.html $(kubectl get pods -l app=frontend-td-app -o jsonpath="{.items[0].metadata.name}"):/usr/share/nginx/html/index.html
