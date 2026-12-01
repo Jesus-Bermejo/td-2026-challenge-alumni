@@ -74,9 +74,6 @@ jobs:
 
       - name: Deploy Kubernetes resources
         run: |
-          kubectl scale deployment/frontend-td-app --replicas=0 || true
-          kubectl wait --for=delete pod -l app=frontend-td-app --timeout=120s || true
-          kubectl delete pvc frontend-td-app-pvc --wait=true
           kubectl apply \
             -f k8s/app-config.yml \
             -f k8s/frontend-deployment-pvc.yml \
