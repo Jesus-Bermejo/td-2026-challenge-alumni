@@ -47,7 +47,7 @@ jobs:
       - name: Get external IP and check index.html
         run: |
           for i in $(seq 1 30); do
-            IP=$(kubectl get svc frontend-td-app -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
+            IP=$(kubectl get svc frontend-app-td-service -o jsonpath='{.status.loadBalancer.ingress[0].ip}')
             [ -n "$IP" ] && break
             echo "Esperando IP externa..."; sleep 10
           done
