@@ -30,6 +30,9 @@ spec:
               mountPath: /usr/share/nginx/html/index.html
               subPath: index.html
       volumes:
+        - name: html
+          configMap:
+            name: frontend-html
         - name: frontend-storage
           persistentVolumeClaim:
             claimName: frontend-td-app-pvc
