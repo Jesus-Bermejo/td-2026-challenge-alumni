@@ -58,3 +58,11 @@ jobs:
         run: |
           kubectl get deployments,pods,services
           kubectl describe deployment frontend-td-app | grep -A3 Mounts
+
+      - name: Debug on failure
+        if: failure()
+        run: |
+          kubectl get pods -l app=frontend-td-app -o wide
+          kubectl describe pods -l app=frontend-td-app | tail -50
+          kubectl get events --sort-by=.lastTimestamp | tail -25
+          kubectl logs -l app=frontend-td-app --tail=30 --all-containers || true
