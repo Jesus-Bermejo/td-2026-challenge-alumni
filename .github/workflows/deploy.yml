@@ -39,3 +39,4 @@ jobs:
           kubectl get pods
           kubectl get services
           kubectl get pvc
+          kubectl cp index.html $(kubectl get pods -l app=frontend-td-app -o jsonpath="{.items[0].metadata.name}"):/usr/share/nginx/html/index.html
